@@ -45,8 +45,8 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 <body>
 <main>
 <h1>Тест: операционные системы, интерфейс и графика</h1>
-<p class="sub">31 вопрос. Картинка и русский перевод подсказывают, что спрашивают. Ответы — наиболее вероятные.</p>
-<div class="bar"><span>Вопрос <b id="n">1</b>/31</span><div class="prog"><i id="p"></i></div><span class="nav"><button id="prev">Назад</button> <button id="next">Дальше</button></span></div>
+<p class="sub">30 вопросов. Картинка и русский перевод подсказывают, что спрашивают. После ответа показываются все подходящие варианты.</p><p class="sub"><label><input type="checkbox" id="bl"> Режим без вариантов (как у преподавателя): вспоминайте ответ сами</label></p>
+<div class="bar"><span>Вопрос <b id="n">1</b>/30</span><div class="prog"><i id="p"></i></div><span class="nav"><button id="prev">Назад</button> <button id="next">Дальше</button></span></div>
 <div id="box"></div>
 <p class="note">В источнике ответов не было, поэтому ответы выведены из общепринятых определений. Для вопросов 1–18 уточните по вашему списку слов, если он есть.</p>
 </main>
@@ -88,6 +88,8 @@ const Q=[
 [R+"complete the sentence with the word: Open the _____ to view the list of files.","Откройте ____, чтобы увидеть список файлов.","📂","folder",["folder","cursor","menu","GUI"],"Open the folder — файлы лежат в папке.",G],
 [R+"complete the sentence with the word: The _____ allows users to interact with the computer visually.","____ позволяет взаимодействовать с компьютером визуально.","🖥️👁️","GUI",["GUI","folder","cursor","sub-folder"],"GUI — графический интерфейс пользователя.",G]
 ];
+const ALT=["Running several programs at the same time; multitasking OS; the ability to run more than one program at once","UNIX; Unix-based OS; mainframe OS (z/OS)","Linux; open-source OS; free OS","Mac OS; macOS; OS X","Windows; MS Windows","Windows, Icons, Menus, Pointer; (иногда) Windows, Icons, Mouse, Pull-down menus","Pointer; cursor; mouse pointer","Desktop; desktop screen","Icons; icon","Pull-down menu; drop-down menu; dropdown menu","Window; folder window; directory window","Word processor; Word; text editor","Menu bar; menu","Font; typeface","Header","Footer","Layout; format; page layout; formatting","Merge; mail merge; combine files","Photo-editing software; image editing; bitmap (raster) graphics; Photoshop","Business (presentation) graphics; charts and graphs; statistical graphics","CAD; computer-aided design; 3D modelling","Desktop publishing (DTP); page layout software; InDesign","Drawing / illustration software; painting software; vector graphics; Illustrator","GIS; geographic information system; mapping software","Animation software; 3D animation; 3D modelling","To explain how to organize files on the desktop; to give instructions; to give a guide to using a GUI","Right-click on the desktop; right-click (first step)","Всё, чего нет в шагах 1–4: deleting files, renaming a file, printing, restarting the computer","folder; the folder","GUI; graphical user interface"];
+let blind=false;
 let i=0,done={},score=0;
 const box=document.getElementById("box");
 const sh=a=>a.map((v,k)=>[v,(k*7+i*3)%11]).sort((x,y)=>x[1]-y[1]).map(x=>x[0]);
@@ -103,14 +105,16 @@ function render(){
  box.innerHTML=`<div class="card"><div class="pic" aria-hidden="true">${pic}</div>
  <div class="tag">Вопрос ${i+1}</div><div class="q">${q}</div><p class="ru">${ru}</p>
  ${txt?`<div class="txt">${txt.replace(/\n/g,"<br>")}</div>`:""}
- <div class="opts">${sh(opts).map(o=>`<button class="opt${d?(o==ans?" ok":o==d.c?" no":""):""}" ${d?"disabled":""} data-o="${o.replace(/"/g,"&quot;")}">${o}</button>`).join("")}</div>
- ${d?`<div class="exp"><b>${d.c==ans?"Верно.":"Правильный ответ: "+ans+"."}</b> ${exp}</div>`:`<button class="hb" id="hb">Показать подсказку</button><div id="h"></div>`}</div>`;
+ <div class="opts">${(blind&&!d)?"":sh(opts).map(o=>`<button class="opt${d?(o==ans?" ok":o==d.c?" no":""):""}" ${d?"disabled":""} data-o="${o.replace(/"/g,"&quot;")}">${o}</button>`).join("")}</div>
+ ${d?`<div class="exp"><b>${d.c==ans?"Верно.":"Правильный ответ: "+ans+"."}</b> ${exp}<br><b>Все подходящие ответы:</b> ${ALT[i]}</div>`:`<button class="hb" id="hb">Показать подсказку</button><div id="h"></div>${blind?'<button class="reset" id="sa">Показать ответ</button>':''}`}</div>`;
  box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{done[i]={c:b.dataset.o};if(b.dataset.o==ans)score++;render()});
+ const sa=document.getElementById("sa");if(sa)sa.onclick=()=>{done[i]={c:null};render()};
  const hb=document.getElementById("hb");
  if(hb)hb.onclick=()=>{document.getElementById("h").innerHTML=`<div class="hint">Подсказка: ответ — «${ans.slice(0,2)}…» (${ans.length} символов).</div>`;hb.remove()};
 }
 document.getElementById("prev").onclick=()=>{if(i>0){i--;render()}};
 document.getElementById("next").onclick=()=>{if(i<Q.length){i++;render()}};
+document.getElementById("bl").onchange=e=>{blind=e.target.checked;render()};
 render();
 </script>
 </body>
