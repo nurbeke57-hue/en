@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Тест: ОС, GUI и графическое ПО</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f3f6f4;--card:#fff;--ink:#17262b;--mut:#5b6b70;--line:#cfd9d6;--acc:#0f6b5c;--ok:#1b7f3b;--okbg:#dff3e5;--bad:#b3261e;--badbg:#fbe3e1;--hint:#fff6d6}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#101a1c;--card:#182427;--ink:#e6efee;--mut:#9fb2b3;--line:#2e4044;--acc:#4cc2ac;--ok:#6fdc8c;--okbg:#17372393;--bad:#ff8a80;--badbg:#4a1f1c;--hint:#3a3417}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Trebuchet MS","Segoe UI",system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:16px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:1.7rem;margin:.4em 0 .2em}
+.sub{color:var(--mut);margin:0 0 14px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:8px 0;z-index:5;display:flex;gap:10px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.bar b{color:var(--acc)}
+.prog{flex:1;min-width:120px;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+button{font:inherit;cursor:pointer}
+.nav button,.reset{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:8px 14px}
+.nav button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:14px}
+.pic{display:flex;align-items:center;justify-content:center;gap:12px;font-size:3.4rem;background:var(--bg);border-radius:12px;padding:14px;margin-bottom:12px;min-height:96px;flex-wrap:wrap}
+.pic svg{height:80px;width:auto;max-width:100%}
+.tag{font-size:.85rem;color:var(--mut)}
+.q{font-size:1.1rem;font-weight:700;margin:4px 0}
+.ru{color:var(--mut);margin:0 0 10px}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opt{text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:10px 12px}
+.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.no{border-color:var(--bad);background:var(--badbg)}
+.hint{background:var(--hint);border-radius:10px;padding:10px 12px;margin-top:10px;font-size:.95rem}
+.exp{margin-top:10px;padding:10px 12px;border-left:4px solid var(--acc);background:var(--bg);border-radius:6px}
+.txt{background:var(--bg);border-radius:10px;padding:12px;margin:10px 0;font-size:.93rem}
+.hb{background:none;border:0;color:var(--acc);text-decoration:underline;padding:6px 0}
+.res{text-align:center}
+.res .big{font-family:Georgia,serif;font-size:2.4rem}
+.note{font-size:.85rem;color:var(--mut);margin-top:16px}
+</style>
+</head>
+<body>
+<main>
+<h1>Тест: операционные системы, интерфейс и графика</h1>
+<p class="sub">31 вопрос. Картинка и русский перевод подсказывают, что спрашивают. Ответы — наиболее вероятные.</p>
+<div class="bar"><span>Вопрос <b id="n">1</b>/31</span><div class="prog"><i id="p"></i></div><span class="nav"><button id="prev">Назад</button> <button id="next">Дальше</button></span></div>
+<div id="box"></div>
+<p class="note">В источнике ответов не было, поэтому ответы выведены из общепринятых определений. Для вопросов 1–18 уточните по вашему списку слов, если он есть.</p>
+</main>
+<script>
+const G=`Users can organize files however they like. Our simple GUI makes this possible. To arrange files on the desktop:
+1. Right-click on the desktop. A dropdown menu will appear. Select “New folder” with the cursor. 2. Name the folder. Pick a name that describes what will go in the folder. 3. Select any files that belong in the folder. Drag them to the icon for the folder. 4. Repeat the process until all files are in the new folder. Once the folder is created, any new file can be saved to it. A folder can contain any number of sub-folders.`;
+const M="Match the definition with the word: ";
+const W="Which type of graphics software is best for ";
+const R="Read the text “Operating System User Guide” and ";
+const Q=[
+[M+"The meaning of “multitasking”.","Что означает «многозадачность»?","⚙️📄🎵🌐","Running several programs at the same time",["Running several programs at the same time","Using one program by many people","Saving files automatically","Typing very fast"],"Multitasking — ОС выполняет несколько программ одновременно."],
+[M+"A multi-user OS used on large, powerful computer systems.","Многопользовательская ОС для больших мощных систем.","🖥️🖥️🖥️","UNIX",["UNIX","DOS","Windows 95","Mac OS"],"UNIX — многопользовательская ОС для мощных систем."],
+[M+"The operating system that is freely distributed.","ОС, которая распространяется свободно (бесплатно).","🐧🎁","Linux",["Linux","Windows","Mac OS","UNIX"],"Linux (символ — пингвин Tux) распространяется свободно."],
+[M+"The operating system designed by Apple.","ОС, разработанная Apple.","🍎💻","Mac OS",["Mac OS","Windows","Linux","Android"],"Mac OS (macOS) — система от Apple."],
+[M+"The OS created by Microsoft.","ОС, созданная Microsoft.","🪟💻","Windows",["Windows","Mac OS","Linux","UNIX"],"Microsoft создала Windows."],
+[M+"The meaning of WIMP in a graphical user interface (GUI).","Что означает WIMP в графическом интерфейсе?","🪟🖼️📋🖱️","Windows, Icons, Menus, Pointer",["Windows, Icons, Menus, Pointer","Words, Images, Music, Programs","Web, Internet, Mail, Photos","Write, Insert, Move, Print"],"WIMP = Windows, Icons, Menus, Pointer."],
+[M+"The arrow, controlled by the mouse, which lets you choose options from menus","Стрелка, управляемая мышью, для выбора пунктов меню.","🖱️↖️","Pointer",["Pointer","Icon","Window","Folder"],"Pointer (курсор) — стрелка, управляемая мышью."],
+[M+"The background screen that displays icons, representing programs, files and folders","Фоновый экран со значками программ, файлов и папок.","🏞️🗂️","Desktop",["Desktop","Menu bar","Window","Toolbar"],"Desktop — рабочий стол."],
+[M+"Pictures representing programs or documents","Картинки, обозначающие программы или документы.","📄📁🖼️","Icons",["Icons","Fonts","Menus","Windows"],"Icons — значки."],
+[M+"A list of options that appear below a menu bar when you click on an item.","Список параметров, появляющийся под строкой меню при щелчке.","📋⬇️","Pull-down (drop-down) menu",["Pull-down (drop-down) menu","Menu bar","Toolbar","Desktop"],"Pull-down / drop-down menu — выпадающее меню."],
+[M+"It shows the programs, documents and other folders contained within the folder.","Показывает программы, документы и папки внутри папки.","📂🪟","Window",["Window","Icon","Pointer","Header"],"Window — окно папки показывает её содержимое."],
+[M+"a program used for preparing documents and letters","Программа для подготовки документов и писем.","📝✉️","Word processor",["Word processor","Spreadsheet","Database","Browser"],"Word processor — текстовый редактор (Word)."],
+[M+"a row of words that open up menus when selected","Ряд слов, открывающих меню при выборе (Файл, Правка…).","File Edit View","Menu bar",["Menu bar","Pull-down menu","Toolbar","Status bar"],"Menu bar — строка меню."],
+[M+"the distinctive design of letters and characters, e.g. Arial, Courier","Характерный дизайн букв и символов (Arial, Courier).","🔤 Aa Bb","Font",["Font","Format","Layout","Style sheet"],"Font — шрифт (typeface)."],
+[M+"text printed in the top margin","Текст в верхнем поле страницы.","⬆️📄","Header",["Header","Footer","Margin","Heading"],"Header — верхний колонтитул."],
+[M+"text printed in the bottom margin","Текст в нижнем поле страницы.","📄⬇️","Footer",["Footer","Header","Margin","Footnote"],"Footer — нижний колонтитул."],
+[M+"the way text is arranged on the page, including margins, paragraph format, columns, etc.","Расположение текста на странице: поля, абзацы, колонки.","📐📄","Layout (format)",["Layout (format)","Font","Header","Mail merge"],"Layout / format — макет, форматирование страницы."],
+[M+"a function that enables you to combine two files into one","Функция, объединяющая два файла в один.","📄➕📄➡️📄","Merge",["Merge","Copy","Sort","Format"],"Merge — слияние. Возможный вариант: «mail merge», если в списке слов он есть."],
+[W+"a person who wants to edit photos at home?","Что лучше для домашней обработки фото?","📷🖌️","Photo-editing (bitmap/raster) software, e.g. Photoshop",["Photo-editing (bitmap/raster) software, e.g. Photoshop","CAD software","Desktop publishing software","GIS software"],"Редактирование фото — растровая графика (Photoshop)."],
+[W+"an economist who wants to present statistics in a form that can be easily understood?","Что лучше экономисту для наглядной статистики?","📊📈🥧","Business (presentation) graphics software",["Business (presentation) graphics software","Animation software","CAD software","Drawing software"],"Графики и диаграммы — Business graphics."],
+[W+"engineers who need to design the interior and exterior of a new aeroplane?","Что лучше инженерам, проектирующим самолёт?","✈️📐","CAD (computer-aided design) software",["CAD (computer-aided design) software","Photo-editing software","Desktop publishing software","Business graphics"],"Проектирование — CAD (САПР)."],
+[W+"a company which needs to design and publish a magazine?","Что лучше компании для вёрстки и издания журнала?","📰📖","Desktop publishing (DTP) software",["Desktop publishing (DTP) software","CAD software","GIS software","Animation software"],"Вёрстка журнала — DTP (InDesign, QuarkXPress)."],
+[W+"an artist who wants to produce illustrations and freehand drawings for a book?","Что лучше художнику для иллюстраций и рисунков от руки?","🎨✏️","Drawing / illustration (vector) software",["Drawing / illustration (vector) software","CAD software","GIS software","Business graphics"],"Иллюстрации — Drawing/painting (Illustrator)."],
+[W+"an organization that needs to make maps and 3D virtual models of the surface of the Earth?","Что лучше для карт и 3D-моделей поверхности Земли?","🗺️🌍","GIS (geographic information system) software",["GIS (geographic information system) software","DTP software","Photo-editing software","Animation software"],"Карты и модели Земли — GIS (ГИС)."],
+[W+"computer animators who make movies like Toy Story and Shrek?","Что лучше аниматорам мультфильмов вроде «Истории игрушек»?","🎬🤠🟢","3D animation (modelling) software",["3D animation (modelling) software","Business graphics","GIS software","Photo-editing software"],"Мультфильмы — программы 3D-анимации (Maya, Blender)."],
+[R+"answer the question: What is the purpose of the text?","Какова цель текста?","📘🗂️","To explain how to organize files on the desktop",["To explain how to organize files on the desktop","To advertise a new computer","To describe the history of Windows","To teach how to delete files"],"Текст — инструкция, как упорядочить файлы на рабочем столе.",G],
+[R+"answer the question: According to the guide, what should a user do first?","Что пользователь должен сделать в первую очередь?","1️⃣🖱️","Right-click on the desktop",["Right-click on the desktop","Name the folder","Drag the files to the icon","Repeat the process"],"Шаг 1: щёлкнуть правой кнопкой на рабочем столе.",G],
+[R+"answer the question: Which of these is NOT mentioned as a step in organizing a desktop?","Что НЕ упомянуто как шаг?","🚫🗑️","Deleting old files",["Deleting old files","Naming the folder","Selecting a “New folder”","Dragging files to the folder"],"Удаление файлов в шагах не упоминается. (Если вариантов в тесте другие, ищите то, чего нет в шагах 1–4.)",G],
+[R+"complete the sentence with the word: Open the _____ to view the list of files.","Откройте ____, чтобы увидеть список файлов.","📂","folder",["folder","cursor","menu","GUI"],"Open the folder — файлы лежат в папке.",G],
+[R+"complete the sentence with the word: The _____ allows users to interact with the computer visually.","____ позволяет взаимодействовать с компьютером визуально.","🖥️👁️","GUI",["GUI","folder","cursor","sub-folder"],"GUI — графический интерфейс пользователя.",G]
+];
+let i=0,done={},score=0;
+const box=document.getElementById("box");
+const sh=a=>a.map((v,k)=>[v,(k*7+i*3)%11]).sort((x,y)=>x[1]-y[1]).map(x=>x[0]);
+function render(){
+ if(i>=Q.length){const t=Object.keys(done).length;
+  box.innerHTML=`<div class="card res"><div class="big">${score} / ${Q.length}</div><p>Отвечено: ${t}</p><button class="reset" onclick="i=0;done={};score=0;render()">Начать заново</button></div>`;return}
+ const [q,ru,pic,ans,opts,exp,txt]=Q[i];
+ const d=done[i];
+ document.getElementById("n").textContent=i+1;
+ document.getElementById("p").style.width=((i+1)/Q.length*100)+"%";
+ document.getElementById("prev").disabled=i==0;
+ document.getElementById("next").textContent=i==Q.length-1?"Итог":"Дальше";
+ box.innerHTML=`<div class="card"><div class="pic" aria-hidden="true">${pic}</div>
+ <div class="tag">Вопрос ${i+1}</div><div class="q">${q}</div><p class="ru">${ru}</p>
+ ${txt?`<div class="txt">${txt.replace(/\n/g,"<br>")}</div>`:""}
+ <div class="opts">${sh(opts).map(o=>`<button class="opt${d?(o==ans?" ok":o==d.c?" no":""):""}" ${d?"disabled":""} data-o="${o.replace(/"/g,"&quot;")}">${o}</button>`).join("")}</div>
+ ${d?`<div class="exp"><b>${d.c==ans?"Верно.":"Правильный ответ: "+ans+"."}</b> ${exp}</div>`:`<button class="hb" id="hb">Показать подсказку</button><div id="h"></div>`}</div>`;
+ box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{done[i]={c:b.dataset.o};if(b.dataset.o==ans)score++;render()});
+ const hb=document.getElementById("hb");
+ if(hb)hb.onclick=()=>{document.getElementById("h").innerHTML=`<div class="hint">Подсказка: ответ — «${ans.slice(0,2)}…» (${ans.length} символов).</div>`;hb.remove()};
+}
+document.getElementById("prev").onclick=()=>{if(i>0){i--;render()}};
+document.getElementById("next").onclick=()=>{if(i<Q.length){i++;render()}};
+render();
+</script>
+</body>
+</html>
